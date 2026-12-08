@@ -11,7 +11,7 @@ Shared functions and macros for Liri projects using the CMake build system.
 
 The following modules and their dependencies are required:
 
- * [cmake](https://gitlab.kitware.com/cmake/cmake) >= 3.19.0
+ * [cmake](https://gitlab.kitware.com/cmake/cmake) >= 3.25.0
 
 ## Licensing
 
