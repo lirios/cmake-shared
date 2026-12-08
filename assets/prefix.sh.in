@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Pier Luigi Fiorini
+# SPDX-License-Identifier: CC0-1.0
+
+# Source this file to use the configured Liri and Qt prefix in this shell.
+_liri_prepend_path() {
+    [ -d "$3" ] || return 0
+    case ":$2:" in
+        *":$3:"*) return 0 ;;
+    esac
+    export "$1=$3${2:+:$2}"
+}
+
+_liri_prepend_path PATH "${PATH-}" '@CMAKE_INSTALL_FULL_BINDIR_SH@'
+_liri_prepend_path LD_LIBRARY_PATH "${LD_LIBRARY_PATH-}" '@CMAKE_INSTALL_FULL_LIBDIR_SH@'
+
+_liri_prepend_path QT_PLUGIN_PATH "${QT_PLUGIN_PATH-}" '@CMAKE_INSTALL_FULL_PLUGINSDIR_SH@'
+_liri_prepend_path QML_IMPORT_PATH "${QML_IMPORT_PATH-}" '@CMAKE_INSTALL_FULL_QMLDIR_SH@'
+_liri_prepend_path QML2_IMPORT_PATH "${QML2_IMPORT_PATH-}" '@CMAKE_INSTALL_FULL_QMLDIR_SH@'
+
+_liri_prepend_path XDG_DATA_DIRS "${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" '@CMAKE_INSTALL_FULL_DATADIR_SH@'
+
+unset -f _liri_prepend_path
